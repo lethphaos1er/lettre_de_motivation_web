@@ -83,7 +83,7 @@
   /* Animation des bordures des cards */
 
   --card-border-width: 2px;
-  --card-border-rotation-duration: 5s;
+  --card-border-rotation-duration: 30s;
   --card-border-segment-angle: 50deg;
   --card-border-segment-offset: 180deg;
 

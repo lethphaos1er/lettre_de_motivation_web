@@ -1,67 +1,115 @@
 /* ========================================
-   Conteneur des projets
+   Grille des projets
    ======================================== */
 
-.projects-table-wrapper {
-    width: 100%;
+.projects-grid {
+    display: grid;
 
-    overflow-x: auto;
+    grid-template-columns: minmax(0, 1fr);
 
-    background-color: var(--color-surface);
+    gap: var(--spacing-md);
 
-    border: var(--border-width) solid var(--color-border);
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================
+   Cards des projets
+   ======================================== */
+
+.project-card {
+    display: flex;
+
+    min-width: 0;
+
+    padding: var(--card-border-width);
+
+    background: var(--color-border);
+
+    background: conic-gradient(
+        from var(--card-border-angle),
+
+        var(--color-effect-cyan)
+            0deg
+            var(--card-border-segment-angle),
+
+        var(--color-border)
+            var(--card-border-segment-angle)
+            var(--card-border-segment-offset),
+
+        var(--color-effect-magenta)
+            var(--card-border-segment-offset)
+            calc(
+                var(--card-border-segment-offset)
+                + var(--card-border-segment-angle)
+            ),
+
+        var(--color-border)
+            calc(
+                var(--card-border-segment-offset)
+                + var(--card-border-segment-angle)
+            )
+            360deg
+    );
+
     border-radius: var(--border-radius-md);
 }
 
 /* ========================================
-   Tableau des projets
+   Contenu cliquable des cards
    ======================================== */
 
-.projects-table-wrapper table {
-    width: 100%;
+.project-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
 
-    border-collapse: collapse;
+    min-width: 0;
 
-    text-align: left;
-}
+    gap: var(--spacing-sm);
 
-/* ========================================
-   En-têtes et cellules
-   ======================================== */
+    padding: var(--spacing-md);
 
-.projects-table-wrapper th,
-.projects-table-wrapper td {
-    padding: var(--spacing-sm);
+    color: var(--color-text);
+    background-color: var(--color-surface);
 
-    vertical-align: top;
+    border-radius: calc(
+        var(--border-radius-md)
+        - var(--card-border-width)
+    );
+
+    text-decoration: none;
     overflow-wrap: anywhere;
-}
 
-.projects-table-wrapper th {
-    background-color: var(--color-surface-secondary);
-    color: var(--color-text);
-
-    font-weight: 600;
-}
-
-.projects-table-wrapper td {
-    border-top: var(--border-width) solid var(--color-border);
+    cursor: pointer;
 }
 
 /* ========================================
-   Liens des projets
+   Nom du projet
    ======================================== */
 
-.projects-table-wrapper a {
-    color: var(--color-text);
+.project-name {
+    margin: 0;
 
+    font-size: 1.125rem;
     font-weight: 600;
+}
+
+/* ========================================
+   Interaction avec la card
+   ======================================== */
+
+.project-card-content:hover .project-name,
+.project-card-content:focus-visible .project-name {
     text-decoration: underline;
     text-underline-offset: var(--spacing-xs);
 }
 
-.projects-table-wrapper a:hover {
-    color: var(--color-text-secondary);
+.project-card-content:focus-visible {
+    outline: var(--border-width) solid var(--color-text);
+    outline-offset: var(--spacing-xs);
 }
 
 /* ========================================
@@ -69,16 +117,41 @@
    ======================================== */
 
 .project-type {
+    margin: 0;
+
     color: var(--color-text-secondary);
+
+    font-size: 0.875rem;
 }
 
 /* ========================================
-   Tablette et desktop
+   Description du projet
+   ======================================== */
+
+.project-description {
+    margin: 0;
+
+    color: var(--color-text);
+}
+
+/* ========================================
+   Tablette
    ======================================== */
 
 @media (min-width: 768px) {
-    .projects-table-wrapper th,
-    .projects-table-wrapper td {
-        padding: var(--spacing-md);
+    .projects-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ========================================
+   Desktop
+   ======================================== */
+
+@media (min-width: 1024px) {
+    .projects-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
     }
 }

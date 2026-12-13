@@ -1,5 +1,5 @@
 /* ========================================
-   Pictogrammes historiques du header
+   Pictogrammes LED RGB du header
    ======================================== */
 
 @keyframes pixel-bounce {
@@ -97,6 +97,34 @@
 }
 
 /* ========================================
+   Bordures animées des cards
+   ======================================== */
+
+@property --card-border-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.project-card {
+    animation:
+        card-border-rotation
+        var(--card-border-rotation-duration)
+        linear
+        infinite;
+}
+
+@keyframes card-border-rotation {
+    from {
+        --card-border-angle: 0deg;
+    }
+
+    to {
+        --card-border-angle: 360deg;
+    }
+}
+
+/* ========================================
    Réduction des mouvements - Choix système
    ======================================== */
 
@@ -136,4 +164,4 @@
 :root[data-motion="off"] .theme-lamp .lamp-indicator {
     animation: none;
     opacity: 1;
-}   
+}
