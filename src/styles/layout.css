@@ -5,6 +5,7 @@
 #app {
     display: flex;
     flex-direction: column;
+
     min-height: 100vh;
 
     isolation: isolate;
@@ -16,16 +17,19 @@
 
 .page {
     position: relative;
+
     isolation: isolate;
 
     flex: 1;
+
     width: 100%;
     max-width: var(--max-width);
 
     margin-inline: auto;
 
     padding-top: calc(
-        var(--header-height) + var(--spacing-lg)
+        var(--header-height)
+        + var(--spacing-xl)
     );
 
     padding-inline: var(--spacing-md);
@@ -42,20 +46,27 @@
     content: "";
 
     position: absolute;
-    inset: 0;
 
-    z-index: -1;
-    pointer-events: none;
+    top: var(--header-height);
+    inset-inline: 0;
+    bottom: 0;
 
-    background-color: var(--light-background);
-
-    border-radius: 50% 50% 0 0 / 80px 80px 0 0;
-
-    filter: blur(12px);
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--light-background) var(--beam-edge-width),
+        var(--light-background)
+            calc(100% - var(--beam-edge-width)),
+        transparent
+    );
 
     opacity: 0;
 
+    pointer-events: none;
+
     transition: opacity var(--duration-normal) ease;
+
+    z-index: -1;
 }
 
 /* ========================================
@@ -63,10 +74,6 @@
    ======================================== */
 
 :root[data-theme="light"] .page {
-    padding-top: calc(
-        var(--header-height) + 80px
-    );
-
     padding-inline: var(--spacing-xl);
 }
 
@@ -83,19 +90,7 @@
         padding-inline: var(--spacing-lg);
     }
 
-    .page::before {
-        inset-inline: -16px;
-
-        border-radius: 50% 50% 0 0 / 100px 100px 0 0;
-
-        filter: blur(24px);
-    }
-
     :root[data-theme="light"] .page {
-        padding-top: calc(
-            var(--header-height) + 100px
-        );
-
         padding-inline: var(--spacing-xl);
     }
 }

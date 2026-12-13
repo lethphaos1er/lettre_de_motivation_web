@@ -5,10 +5,11 @@
 footer {
     padding-block: var(--spacing-md);
 
-    background-color: var(--color-background);
-    color: var(--color-text-secondary);
+    color-scheme: dark;
+    color: var(--dark-text-secondary);
+    background-color: var(--dark-background);
 
-    border-top: var(--border-width) solid var(--color-border);
+    border-top: var(--border-width) solid var(--dark-border);
 
     font-size: 0.875rem;
 }
@@ -69,13 +70,14 @@ footer {
    ======================================== */
 
 .footer-contact a {
-    color: var(--color-text);
+    color: var(--dark-text);
+
     text-decoration: underline;
     text-underline-offset: var(--spacing-xs);
 }
 
 .footer-contact a:hover {
-    color: var(--color-text-secondary);
+    color: var(--dark-text-secondary);
 }
 
 /* ========================================
