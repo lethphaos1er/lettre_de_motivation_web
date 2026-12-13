@@ -169,27 +169,6 @@ section h2 {
 }
 
 /* ========================================
-   Anciens pictogrammes décoratifs
-   ======================================== */
-
-.chip {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-
-    width: 24px;
-    height: 24px;
-
-    color: var(--color-text);
-
-    background-color: var(--color-surface-secondary);
-
-    border: var(--border-width) solid var(--color-border);
-    border-radius: var(--border-radius-sm);
-}
-
-/* ========================================
    Tablette et desktop
    ======================================== */
 

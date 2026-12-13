@@ -39,33 +39,6 @@
 }
 
 /* ========================================
-   Compétences
-   ======================================== */
-
-.letter-card h3 {
-    margin-top: var(--spacing-lg);
-    margin-bottom: var(--spacing-sm);
-
-    color: var(--color-text);
-
-    font-size: 1rem;
-    font-weight: 600;
-}
-
-.letter-card h3:first-child {
-    margin-top: 0;
-}
-
-.letter-card ul {
-    margin: 0;
-    padding-left: var(--spacing-lg);
-}
-
-.letter-card li + li {
-    margin-top: var(--spacing-xs);
-}
-
-/* ========================================
    Coordonnées
    ======================================== */
 
@@ -144,9 +117,7 @@ a.letter-pill:hover {
         background-color: Canvas;
     }
 
-    .letter-section h1,
-    .letter-section h2,
-    .letter-card h3 {
+    .letter-section h1 {
         color: CanvasText;
         break-after: avoid;
     }

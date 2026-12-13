@@ -222,20 +222,6 @@ const isLit = computed(() => currentTheme.value === 'light')
     }
 }
 
-/* Réduction des mouvements */
-
-:global(html[data-motion="off"]) .lamp-indicator {
-    animation: none;
-    opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    :global(html:not([data-motion="on"])) .lamp-indicator {
-        animation: none;
-        opacity: 1;
-    }
-}
-
 /* Interaction */
 
 .theme-lamp:hover {
