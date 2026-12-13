@@ -1,0 +1,191 @@
+/* ========================================
+   Formulaire de contact
+   ======================================== */
+
+.contact-form {
+    width: 100%;
+    max-width: 560px;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-surface);
+
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius-md);
+}
+
+/* ========================================
+   Groupes de champs
+   ======================================== */
+
+.form-group {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    color: var(--color-text);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+/* ========================================
+   Champs de saisie
+   ======================================== */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+
+    padding: var(--spacing-sm);
+
+    font-size: 1rem;
+
+    color: var(--color-text);
+    background-color: var(--color-background);
+
+    border: var(--border-width) solid var(--color-text-secondary);
+    border-radius: var(--border-radius-md);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--color-text);
+}
+
+/* ========================================
+   Zone de message
+   ======================================== */
+
+.form-group textarea {
+    min-height: 140px;
+
+    line-height: 1.5;
+
+    resize: vertical;
+}
+
+/* ========================================
+   Actions du formulaire
+   ======================================== */
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--spacing-sm);
+}
+
+/* ========================================
+   Bouton d'envoi
+   ======================================== */
+
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: var(--spacing-sm) var(--spacing-lg);
+
+    color: var(--color-text);
+    background-color: var(--color-surface-secondary);
+
+    border: var(--border-width) solid var(--color-text-secondary);
+    border-radius: var(--border-radius-md);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.btn-submit:not(:disabled):hover {
+    color: var(--color-background);
+    background-color: var(--color-text);
+
+    border-color: var(--color-text);
+}
+
+.btn-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   Messages de retour
+   ======================================== */
+
+.form-feedback {
+    width: 100%;
+
+    margin: 0;
+
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+
+.form-feedback:empty {
+    display: none;
+}
+
+.form-ok,
+.form-err {
+    padding: var(--spacing-sm);
+
+    background-color: var(--color-background);
+
+    border: var(--border-width) solid currentColor;
+    border-radius: var(--border-radius-md);
+}
+
+.form-ok {
+    color: var(--color-success);
+}
+
+.form-err {
+    color: var(--color-error);
+}
+
+/* ========================================
+   Honeypot - Protection anti-spam
+   ======================================== */
+
+.hp {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+/* ========================================
+   Tablette et desktop
+   ======================================== */
+
+@media (min-width: 768px) {
+    .contact-form {
+        padding: var(--spacing-lg);
+    }
+
+    .form-group {
+        grid-template-columns: 120px minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .form-group label {
+        padding-top: var(--spacing-sm);
+    }
+
+    .form-actions {
+        margin-left: calc(120px + var(--spacing-sm));
+    }
+}

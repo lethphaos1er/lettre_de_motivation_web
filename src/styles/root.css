@@ -1,0 +1,129 @@
+:root {
+    /* ========================================
+       Typographie
+       ======================================== */
+
+    --font-family: system-ui, -apple-system, sans-serif;
+
+    /* ========================================
+       Dimensions
+       ======================================== */
+
+    --header-height: 64px;
+    --max-width: 960px;
+
+    /* ========================================
+       Espacements
+       ======================================== */
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+
+    /* ========================================
+       Bordures
+       ======================================== */
+
+    --border-width: 2px;
+
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+
+    /* ========================================
+       Couleurs structurelles - Thème sombre
+       ======================================== */
+
+    --color-background: #0b1120;
+    --color-surface: #131e30;
+    --color-surface-secondary: #1b293d;
+
+    --color-text: #f1ede2;
+    --color-text-secondary: #b5bfce;
+    --color-border: #34445c;
+
+    /* ========================================
+       Couleurs fonctionnelles
+       ======================================== */
+
+    --color-success: #34d399;
+    --color-error: #f87171;
+    --color-warning: #facc15;
+
+    /* ========================================
+       Pictogrammes historiques du header
+       ======================================== */
+
+    --color-pixel-blue: #60a5fa;
+    --color-pixel-yellow: #facc15;
+    --color-pixel-green: #34d399;
+
+    /* ========================================
+       Couleurs réservées aux effets visuels
+       ======================================== */
+
+    --color-effect-cyan: #00ffff;
+    --color-effect-magenta: #ff00c8;
+
+    /* ========================================
+       Animation des bordures des cards
+       ======================================== */
+
+    --card-border-width: 2px;
+    --card-border-rotation-duration: 5s;
+    --card-border-segment-angle: 50deg;
+    --card-border-segment-offset: 180deg;
+
+    /* ========================================
+       Animation des contours typographiques
+       ======================================== */
+
+    --letter-stroke-width: 2px;
+    --letter-rotation-duration: 5s;
+    --letter-color-distribution: 50%;
+    --letter-transition-length: 2%;
+
+    /* ========================================
+       Stickman
+       ======================================== */
+
+    --stickman-stroke-width: 3.5;
+    --stickman-step-duration: 650ms;
+    --stickman-rotation-angle: 30deg;
+
+    /* ========================================
+       Transitions générales
+       ======================================== */
+
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+}
+
+/* ============================================
+   Thème clair
+   ============================================ */
+
+:root[data-theme="light"] {
+    /* Couleurs structurelles */
+
+    --color-background: #f4efe4;
+    --color-surface: #fffcf5;
+    --color-surface-secondary: #e9e1d2;
+
+    --color-text: #162135;
+    --color-text-secondary: #4d596b;
+    --color-border: #c8bfae;
+
+    /* Couleurs fonctionnelles */
+
+    --color-success: #047857;
+    --color-error: #b91c1c;
+    --color-warning: #92400e;
+
+    /* Couleurs réservées aux effets visuels */
+
+    --color-effect-cyan: #007c88;
+    --color-effect-magenta: #ab007f;
+}

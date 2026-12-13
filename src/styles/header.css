@@ -1,0 +1,267 @@
+/* ========================================
+   Header
+   ======================================== */
+
+.site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    height: var(--header-height);
+
+    background-color: var(--color-background);
+    border-bottom: var(--border-width) solid var(--color-border);
+
+    z-index: 100;
+}
+
+.site-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: var(--max-width);
+    height: 100%;
+
+    margin-inline: auto;
+    padding-inline: var(--spacing-md);
+    gap: var(--spacing-sm);
+}
+
+/* ========================================
+   Logo et identité
+   ======================================== */
+
+.logo-title {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+    gap: var(--spacing-sm);
+
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.logo-pixel {
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    background: linear-gradient(
+        90deg,
+        var(--color-text) 0 50%,
+        var(--color-text-secondary) 50% 100%
+    );
+
+    clip-path: polygon(
+        25% 0,
+        75% 0,
+        100% 25%,
+        100% 75%,
+        75% 100%,
+        25% 100%,
+        0 75%,
+        0 25%
+    );
+}
+
+/* ========================================
+   Pictogrammes historiques
+   ======================================== */
+
+.loader-header {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+
+    gap: var(--spacing-xs);
+}
+
+.loader-pixel {
+    width: 8px;
+    height: 8px;
+
+    background-color: var(--color-pixel-blue);
+
+    animation: pixel-bounce 800ms infinite alternate;
+}
+
+.loader-pixel:nth-child(2) {
+    background-color: var(--color-pixel-yellow);
+    animation-delay: 150ms;
+}
+
+.loader-pixel:nth-child(3) {
+    background-color: var(--color-pixel-green);
+    animation-delay: 300ms;
+}
+
+/* ========================================
+   Navigation desktop masquée sur mobile
+   ======================================== */
+
+.main-nav--desktop {
+    display: none;
+}
+
+/* ========================================
+   Bouton hamburger
+   ======================================== */
+
+.nav-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: var(--spacing-sm);
+
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius-md);
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+    background-color: var(--color-surface-secondary);
+    border-color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Pictogramme hamburger
+   ======================================== */
+
+.burger {
+    position: relative;
+
+    width: 18px;
+    height: 2px;
+
+    background-color: var(--color-text);
+}
+
+.burger::before,
+.burger::after {
+    content: "";
+    position: absolute;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: var(--color-text);
+}
+
+.burger::before {
+    top: -6px;
+}
+
+.burger::after {
+    top: 6px;
+}
+
+/* ========================================
+   Navigation mobile
+   ======================================== */
+
+.main-nav--mobile {
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+
+    padding: var(--spacing-md);
+
+    background-color: var(--color-background);
+    border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* ========================================
+   Liens de navigation
+   ======================================== */
+
+.nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-list a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: var(--spacing-sm);
+
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius-md);
+
+    font-size: 0.875rem;
+    text-decoration: none;
+    text-align: center;
+}
+
+.nav-list a:hover,
+.nav-list a.router-link-exact-active {
+    background-color: var(--color-surface-secondary);
+    border-color: var(--color-text-secondary);
+}
+
+.nav-list--mobile {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--spacing-sm);
+}
+
+/* ========================================
+   Tablette
+   ======================================== */
+
+@media (min-width: 768px) {
+    .site-header-inner {
+        padding-inline: var(--spacing-lg);
+    }
+
+    .main-nav--mobile {
+        padding-inline: var(--spacing-lg);
+    }
+}
+
+/* ========================================
+   Desktop
+   ======================================== */
+
+@media (min-width: 1024px) {
+    .nav-toggle,
+    .main-nav--mobile {
+        display: none;
+    }
+
+    .main-nav--desktop {
+        display: block;
+    }
+
+    .main-nav--desktop .nav-list {
+        display: flex;
+        align-items: center;
+
+        gap: var(--spacing-sm);
+    }
+
+    .main-nav--desktop .nav-list a {
+        white-space: nowrap;
+    }
+}

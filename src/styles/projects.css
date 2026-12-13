@@ -1,0 +1,84 @@
+/* ========================================
+   Conteneur des projets
+   ======================================== */
+
+.projects-table-wrapper {
+    width: 100%;
+
+    overflow-x: auto;
+
+    background-color: var(--color-surface);
+
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius-md);
+}
+
+/* ========================================
+   Tableau des projets
+   ======================================== */
+
+.projects-table-wrapper table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    text-align: left;
+}
+
+/* ========================================
+   En-têtes et cellules
+   ======================================== */
+
+.projects-table-wrapper th,
+.projects-table-wrapper td {
+    padding: var(--spacing-sm);
+
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+
+.projects-table-wrapper th {
+    background-color: var(--color-surface-secondary);
+    color: var(--color-text);
+
+    font-weight: 600;
+}
+
+.projects-table-wrapper td {
+    border-top: var(--border-width) solid var(--color-border);
+}
+
+/* ========================================
+   Liens des projets
+   ======================================== */
+
+.projects-table-wrapper a {
+    color: var(--color-text);
+
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: var(--spacing-xs);
+}
+
+.projects-table-wrapper a:hover {
+    color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Type de projet
+   ======================================== */
+
+.project-type {
+    color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Tablette et desktop
+   ======================================== */
+
+@media (min-width: 768px) {
+    .projects-table-wrapper th,
+    .projects-table-wrapper td {
+        padding: var(--spacing-md);
+    }
+}

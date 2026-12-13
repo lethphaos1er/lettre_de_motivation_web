@@ -1,0 +1,119 @@
+/* ========================================
+   Footer
+   ======================================== */
+
+footer {
+    padding-block: var(--spacing-md);
+
+    background-color: var(--color-background);
+    color: var(--color-text-secondary);
+
+    border-top: var(--border-width) solid var(--color-border);
+
+    font-size: 0.875rem;
+}
+
+/* ========================================
+   Conteneur interne
+   ======================================== */
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: var(--max-width);
+
+    margin-inline: auto;
+    padding-inline: var(--spacing-md);
+
+    gap: var(--spacing-md);
+}
+
+/* ========================================
+   Texte
+   ======================================== */
+
+.footer-text {
+    margin: 0;
+}
+
+/* ========================================
+   Coordonnées
+   ======================================== */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+    gap: var(--spacing-sm);
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--spacing-xs);
+
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   Liens
+   ======================================== */
+
+.footer-contact a {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: var(--spacing-xs);
+}
+
+.footer-contact a:hover {
+    color: var(--color-text-secondary);
+}
+
+/* ========================================
+   Tablette
+   ======================================== */
+
+@media (min-width: 768px) {
+    .footer-inner {
+        padding-inline: var(--spacing-lg);
+    }
+
+    .footer-contact {
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        gap: var(--spacing-lg);
+    }
+}
+
+/* ========================================
+   Desktop
+   ======================================== */
+
+@media (min-width: 1024px) {
+    .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: var(--spacing-lg);
+    }
+
+    .footer-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .footer-contact {
+        justify-content: flex-end;
+    }
+}

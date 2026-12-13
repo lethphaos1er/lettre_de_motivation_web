@@ -1,0 +1,92 @@
+/* ========================================
+   Reset
+   ======================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ========================================
+   Document
+   ======================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: var(--font-family);
+    line-height: 1.5;
+
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+/* ========================================
+   Médias
+   ======================================== */
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+/* ========================================
+   Liens
+   ======================================== */
+
+a {
+    color: inherit;
+}
+
+/* ========================================
+   Éléments de formulaire
+   ======================================== */
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+/* ========================================
+   Accessibilité - Focus clavier
+   ======================================== */
+
+:focus-visible {
+    outline: var(--border-width) solid var(--color-text);
+    outline-offset: var(--spacing-xs);
+}
+
+/* ========================================
+   Accessibilité - Lecteurs d'écran
+   ======================================== */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
