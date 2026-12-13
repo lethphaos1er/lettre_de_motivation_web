@@ -24,6 +24,7 @@ function isValidEmail(value) {
 }
 
 async function submitContact() {
+  if (status.value === 'sending') return
   feedback.value = ''
 
   // Anti-spam: honeypot + temps minimum (humain)
@@ -79,12 +80,11 @@ async function submitContact() {
 </script>
 
 <template>
-  <main class="page">
     <section aria-labelledby="contact-title">
-      <h2 id="contact-title">
+      <h1 id="contact-title">
         <span class="chip chip--orange" aria-hidden="true">✉</span>
         Contact
-      </h2>
+      </h1>
 
       <form class="contact-form" @submit.prevent="submitContact" novalidate>
         <!-- Honeypot (anti-spam) : doit rester invisible via .hp -->
@@ -110,21 +110,18 @@ async function submitContact() {
 
         <!-- Actions alignées proprement (colonne champs) -->
         <div class="form-actions">
-          <span aria-hidden="true"></span>
 
           <button class="btn-submit" type="submit" :disabled="status === 'sending'">
             <span v-if="status !== 'sending'">Envoyer</span>
             <span v-else>Envoi...</span>
           </button>
 
-          <span aria-hidden="true"></span>
 
-          <p v-if="feedback" class="form-feedback"
-            :class="status === 'success' ? 'form-feedback--ok' : 'form-feedback--err'" role="status">
+          <p class="form-feedback"
+            :class="feedback ? (status === 'success' ? 'form-ok' : 'form-err') : ''" role="status">
             {{ feedback }}
           </p>
         </div>
       </form>
     </section>
-  </main>
 </template>

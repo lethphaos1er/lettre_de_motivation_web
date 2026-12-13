@@ -48,11 +48,19 @@ body {
   padding: calc(var(--header-height) + 24px) 1.25rem 3.5rem;
 }
 
-/* Réserve la place du footer fixe desktop */
-@media (min-width: 1024px) {
-  .page {
-    padding-bottom: 180px;
-  }
+#app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.page {
+  flex: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--purple-dark);
+  outline-offset: 3px;
 }
 
 /* ====================================================================== */
@@ -86,10 +94,11 @@ body {
   gap: 0.5rem;
   color: var(--purple-dark);
   font-weight: 600;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .logo-pixel {
+  flex-shrink: 0;
   width: 22px;
   height: 22px;
   background: linear-gradient(
@@ -154,6 +163,7 @@ body {
 }
 
 .nav-toggle {
+  flex-shrink: 0;
   display: inline-flex;
   width: 44px;
   height: 44px;
@@ -179,6 +189,7 @@ body {
 .burger::after {
   content: "";
   position: absolute;
+  left: 0;
   width: 18px;
   height: 2px;
   background-color: var(--purple-dark);
@@ -197,6 +208,8 @@ body {
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.10);
   padding: 0.75rem 1.25rem 1rem;
   z-index: 200;
+  max-height: calc(100dvh - var(--header-height));
+  overflow-y: auto;
 }
 
 .nav-list {
@@ -223,7 +236,7 @@ body {
   gap: 0.5rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .nav-toggle { display: none; }
   .main-nav--mobile { display: none; }
 
@@ -248,6 +261,7 @@ section {
   scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
+section h1,
 section h2 {
   display: inline-flex;
   align-items: center;
@@ -267,6 +281,7 @@ section h2 {
 
 .chip--orange { background-color: var(--orange); }
 .chip--teal   { background-color: var(--teal); }
+.chip--purple { background-color: var(--purple); }
 
 /* ====================================================================== */
 /* Table projets */
@@ -293,7 +308,7 @@ tbody td {
 }
 
 /* ====================================================================== */
-/* FOOTER — FIXE DESKTOP + UL/LI HORIZONTAL */
+/* FOOTER — UL/LI HORIZONTAL */
 footer {
   font-size: 0.95rem;
   line-height: 1.55;
@@ -339,7 +354,8 @@ footer {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  white-space: nowrap;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
 }
 
 .footer-contact a {
@@ -349,19 +365,12 @@ footer {
 
 .footer-contact a:hover,
 .footer-contact a:focus {
-  color: var(--teal);
+  color: var(--purple-dark);
   text-decoration: underline;
 }
 
-/* Desktop : footer fixe + layout horizontal + UL/LI en ligne */
+/* Desktop : layout horizontal + UL/LI en ligne */
 @media (min-width: 1024px) {
-  footer {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-  }
-
   .footer-inner {
     padding: 0 2.5rem;
     flex-direction: row;
@@ -381,21 +390,6 @@ footer {
     justify-content: flex-end;
     gap: 1.25rem;
   }
-}
-.form-ok {
-  margin-top: 0.75rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 8px;
-  border: 2px solid rgba(0, 184, 148, 0.5);
-  background-color: rgba(0, 184, 148, 0.10);
-}
-
-.form-err {
-  margin-top: 0.75rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 8px;
-  border: 2px solid rgba(243, 156, 18, 0.6);
-  background-color: rgba(243, 156, 18, 0.12);
 }
 /* ====================================================================== */
 /* CONTACT FORM — layout propre */
@@ -430,6 +424,7 @@ footer {
 .form-group input,
 .form-group textarea {
   width: 100%;
+  min-width: 0;
   font-family: inherit;
   font-size: 0.95rem;
   padding: 0.55rem 0.65rem;
@@ -448,7 +443,7 @@ footer {
 
 /* Textarea : taille fixe, pas étirable */
 .form-group textarea {
-  resize: none;          /* empêche l’étirement */
+  resize: vertical;
   min-height: 140px;     /* hauteur fixe agréable */
   line-height: 1.5;
 }
@@ -472,8 +467,8 @@ footer {
 
 .btn-submit:hover,
 .btn-submit:focus {
-  background-color: var(--teal);
-  border-color: var(--teal);
+  background-color: var(--purple-dark);
+  border-color: var(--purple-dark);
 }
 
 .btn-submit:disabled {
@@ -560,6 +555,7 @@ footer {
   margin-bottom: 1.75rem;
 }
 
+.letter-section h1,
 .letter-section h2 {
   display: inline-flex;
   align-items: center;
@@ -642,7 +638,7 @@ footer {
 /* Impression propre */
 @media print {
   .site-header,
-  .site-footer {
+  footer {
     display: none;
   }
 
@@ -650,4 +646,27 @@ footer {
     box-shadow: none;
     border-color: #ccc;
   }
+}
+
+/* Navigation et préférences de mouvement */
+.nav-slide-enter-active,
+.nav-slide-leave-active {
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.nav-slide-enter-from,
+.nav-slide-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.form-feedback:empty {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .loader-pixel { animation: none; }
+  .nav-slide-enter-active,
+  .nav-slide-leave-active { transition: none; }
 }

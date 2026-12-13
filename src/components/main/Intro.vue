@@ -2,7 +2,7 @@
 const datetime = new Date().toLocaleString("fr-FR");
 </script>
 <template>
-    <section id="intro" aria-labelledby="intro">
+    <section id="intro" aria-label="Introduction">
         <p><strong>Vottem</strong>,{{ datetime }}</p>
         <hr class="separator">
         <p>

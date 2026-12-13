@@ -1,5 +1,5 @@
 <template>
-  <section id="parcours" aria-labelledby="parcours">
+  <section id="parcours" aria-labelledby="parcours-titre">
     <h2 id="parcours-titre">
       <span class="chip chip--orange" aria-hidden="true">★</span>
       Parcours

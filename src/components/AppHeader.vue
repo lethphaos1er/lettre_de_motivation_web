@@ -4,6 +4,7 @@ import { menu } from '@/scripts/Menu.js'
 
 const isOpen = ref(false)
 const headerRef = ref(null)
+const toggleRef = ref(null)
 
 function toggleMenu() {
   isOpen.value = !isOpen.value
@@ -22,7 +23,10 @@ function onClickOutside(event) {
 
 function onKeyDown(event) {
   if (!isOpen.value) return
-  if (event.key === 'Escape') closeMenu()
+  if (event.key === 'Escape') {
+    closeMenu()
+    toggleRef.value?.focus()
+  }
 }
 
 onMounted(() => {
@@ -49,7 +53,6 @@ onBeforeUnmount(() => {
           <span class="loader-pixel"></span>
           <span class="loader-pixel"></span>
         </span>
-        <span class="sr-only">Chargement visuel</span>
       </router-link>
 
       <!-- MENU DESKTOP (visible >= md) -->
@@ -73,13 +76,14 @@ onBeforeUnmount(() => {
 
       <!-- HAMBURGER (visible seulement < md) -->
       <button
+        ref="toggleRef"
         class="nav-toggle"
         type="button"
         :aria-expanded="isOpen ? 'true' : 'false'"
         aria-controls="primary-nav"
         @click="toggleMenu"
       >
-        <span class="sr-only">Ouvrir le menu</span>
+        <span class="sr-only">{{ isOpen ? 'Fermer le menu' : 'Ouvrir le menu' }}</span>
         <span class="burger" aria-hidden="true"></span>
       </button>
     </div>
@@ -87,7 +91,7 @@ onBeforeUnmount(() => {
     <!-- MENU MOBILE (animé) -->
     <transition name="nav-slide">
       <nav
-        v-if="isOpen"
+        v-show="isOpen"
         id="primary-nav"
         class="main-nav main-nav--mobile"
         aria-label="Menu mobile"

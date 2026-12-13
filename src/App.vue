@@ -5,6 +5,8 @@ import AppFooter from './components/AppFooter.vue'
 
 <template>
   <AppHeader />
-  <router-view />
+  <main class="page">
+    <router-view />
+  </main>
   <AppFooter />
 </template>

@@ -7,7 +7,7 @@
       </p>
 
       <ul class="footer-contact" aria-label="Coordonnées">
-        <li>Email : <a href="catoul.cedric@protonmail.com">catoul.cedric@protonmail.com</a></li>
+        <li>Email : <a href="mailto:catoul.cedric@protonmail.com">catoul.cedric@protonmail.com</a></li>
         <li>Téléphone : <a href="tel:+32472396247">0472/39.62.47</a></li>
       </ul>
     </div>

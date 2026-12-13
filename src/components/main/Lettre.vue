@@ -1,21 +1,21 @@
 <template>
   <!-- ================= Lettre de motivation ================= -->
   <section class="letter-section" id="lettre" aria-labelledby="lettre-title">
-    <h2 id="lettre-title">
+    <h1 id="lettre-title">
       <span class="chip chip--purple" aria-hidden="true">◆</span>
       Lettre de motivation
-    </h2>
+    </h1>
 
     <!-- Ligne de contact -->
-    <div class="letter-contact" aria-label="Coordonnées">
+    <div class="letter-contact">
       <span class="letter-pill">📍 <strong>Vottem</strong></span>
 
       <a class="letter-pill" href="tel:+32472396247">
         📞 <strong>0472/39.62.47</strong>
       </a>
 
-      <a class="letter-pill" href="mailto:catoul.cedric@proton.mail.com">
-        ✉️ <strong>catoul.cedric@proton.mail.com</strong>
+      <a class="letter-pill" href="mailto:catoul.cedric@protonmail.com">
+        ✉️ <strong>catoul.cedric@protonmail.com</strong>
       </a>
 
       <a

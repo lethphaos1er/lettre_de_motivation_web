@@ -10,8 +10,14 @@ export default createRouter({
     { path: '/contact', component: Contact },
     { path: '/lettre', component: Lettre }
   ],
-  scrollBehavior(to) {
-    if (to.hash) return { el: to.hash, top: 80, behavior: 'smooth' }
-    return { top: 0, behavior: 'smooth' }
+  scrollBehavior(to, from, savedPosition) {
+    if (savedPosition) return savedPosition
+
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ? 'instant'
+      : 'smooth'
+
+    if (to.hash) return { el: to.hash, top: 80, behavior }
+    return { top: 0, behavior }
   }
 })
