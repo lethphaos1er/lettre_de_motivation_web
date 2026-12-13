@@ -50,7 +50,86 @@ section h2 {
 }
 
 /* ========================================
-   Pictogrammes décoratifs
+   Titres animés
+   ======================================== */
+
+.animated-title {
+    min-width: 0;
+}
+
+.animated-title__visual {
+    overflow-wrap: anywhere;
+}
+
+.animated-title__letter {
+    display: inline-block;
+
+    width: auto;
+    height: 0.85em;
+
+    vertical-align: -0.07em;
+
+    fill: none;
+
+    stroke-width: calc(
+        var(--letter-stroke-width) * 4
+    );
+
+    stroke-linejoin: round;
+    stroke-linecap: butt;
+
+    overflow: visible;
+
+    pointer-events: none;
+}
+
+/* Contour magenta permanent */
+
+.animated-title__base {
+    stroke: var(--color-effect-magenta);
+}
+
+/* Segments cyan et transitions chromatiques */
+
+.animated-title__flow {
+    --layer-phase: calc(
+        var(--letter-transition-length)
+        * (0.5 - var(--layer-level))
+    );
+
+    --layer-length: calc(
+        var(--letter-color-distribution)
+        + 2 * var(--layer-phase)
+    );
+
+    stroke: color-mix(
+        in srgb,
+        var(--color-effect-cyan) var(--layer-mix),
+        var(--color-effect-magenta)
+    );
+
+    stroke-dasharray:
+        calc(var(--layer-length) * 1px)
+        calc((100 - var(--layer-length)) * 1px);
+
+    stroke-dashoffset: calc(
+        var(--layer-phase) * 1px
+    );
+}
+
+/* ========================================
+   Identité animée du header
+   ======================================== */
+
+.logo-title .animated-title {
+    --color-effect-cyan: var(--dark-cyan);
+    --color-effect-magenta: var(--dark-magenta);
+
+    white-space: nowrap;
+}
+
+/* ========================================
+   Anciens pictogrammes décoratifs
    ======================================== */
 
 .chip {

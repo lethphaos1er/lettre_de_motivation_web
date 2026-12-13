@@ -11,6 +11,7 @@ import { menu } from '@/scripts/Menu.js'
 
 import ThemeLamp from '@/components/header/ThemeLamp.vue'
 import MotionStickman from '@/components/header/MotionStickman.vue'
+import AnimatedTitle from '@/components/AnimatedTitle.vue'
 
 const route = useRoute()
 
@@ -104,7 +105,9 @@ onBeforeUnmount(() => {
                     @click="closeMenu"
                 >
                     <span class="logo-text">
-                        Cédric Catoul
+                        <AnimatedTitle text="Cédric" />
+                        {{ ' ' }}
+                        <AnimatedTitle text="Catoul" />
                     </span>
 
                     <span

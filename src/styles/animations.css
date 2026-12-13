@@ -72,6 +72,31 @@
 }
 
 /* ========================================
+   Contours typographiques
+   ======================================== */
+
+.animated-title__flow {
+    animation-name: letter-outline-flow;
+    animation-duration: var(--letter-rotation-duration);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes letter-outline-flow {
+    from {
+        stroke-dashoffset: calc(
+            var(--layer-phase) * 1px
+        );
+    }
+
+    to {
+        stroke-dashoffset: calc(
+            (var(--layer-phase) - 100) * 1px
+        );
+    }
+}
+
+/* ========================================
    Réduction des mouvements - Choix système
    ======================================== */
 
@@ -111,4 +136,4 @@
 :root[data-motion="off"] .theme-lamp .lamp-indicator {
     animation: none;
     opacity: 1;
-}
+}   

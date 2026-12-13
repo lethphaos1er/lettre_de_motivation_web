@@ -107,13 +107,13 @@
 }
 
 .logo-text {
-    font-size: clamp(1rem, 3.5vw, 1.5rem);
+    font-size: clamp(2.25rem, 4.5vw, 3rem);
 
     white-space: nowrap;
 }
 
 /* ========================================
-   Pictogrammes historiques
+   Pictogrammes LED RGB
    ======================================== */
 
 .loader-header {
@@ -128,13 +128,13 @@
     width: 8px;
     height: 8px;
 
-    background-color: var(--color-pixel-blue);
+    background-color: var(--color-pixel-red);
 
     animation: pixel-bounce 800ms infinite alternate;
 }
 
 .loader-pixel:nth-child(2) {
-    background-color: var(--color-pixel-yellow);
+    background-color: var(--color-pixel-blue);
     animation-delay: 150ms;
 }
 
@@ -179,6 +179,7 @@
 
 .main-nav--desktop {
     display: none;
+    margin-top: var(--spacing-sm);
 }
 
 /* ========================================
@@ -264,14 +265,20 @@
 
     padding: var(--spacing-md);
 
-    background-color: var(--dark-background);
+    color-scheme: dark;
+    color: var(--color-text);
+    background-color: var(--color-background);
 
     border-bottom:
         var(--border-width)
         solid
-        var(--dark-border);
+        var(--color-border);
 
     z-index: 50;
+}
+
+:root[data-theme="light"] .main-nav--mobile {
+    color-scheme: light;
 }
 
 /* ========================================
@@ -294,13 +301,13 @@
 
     padding: var(--spacing-sm);
 
-    color: var(--dark-text);
-    background-color: var(--dark-surface);
+    color: var(--color-text);
+    background-color: var(--color-surface);
 
     border:
         var(--border-width)
         solid
-        var(--dark-border);
+        var(--color-border);
 
     border-radius: var(--border-radius-md);
 
@@ -312,8 +319,8 @@
 .nav-list a:hover,
 .nav-list a.is-active,
 .nav-list a.router-link-exact-active {
-    background-color: var(--dark-surface-secondary);
-    border-color: var(--dark-text-secondary);
+    background-color: var(--color-surface-secondary);
+    border-color: var(--color-text-secondary);
 }
 
 .nav-list a.is-active,
@@ -379,17 +386,5 @@
         white-space: nowrap;
 
         pointer-events: auto;
-
-        color: var(--color-text);
-        background-color: var(--color-surface);
-
-        border-color: var(--color-border);
-    }
-
-    .main-nav--desktop .nav-list a:hover,
-    .main-nav--desktop .nav-list a.is-active,
-    .main-nav--desktop .nav-list a.router-link-exact-active {
-        background-color: var(--color-surface-secondary);
-        border-color: var(--color-text-secondary);
     }
 }
