@@ -1,6 +1,7 @@
 <script setup>
 import Intro from '@/components/main/Intro.vue'
 import Parcours from '@/components/main/Parcours.vue'
+import Competences from '@/components/main/Competences.vue'
 import Projets from '@/components/main/Projets.vue'
 import AnimatedTitle from '@/components/AnimatedTitle.vue'
 </script>
@@ -8,15 +9,15 @@ import AnimatedTitle from '@/components/AnimatedTitle.vue'
 <template>
     <header class="page-header">
         <h1>
-            <AnimatedTitle text="Site de présentation" />
+            <AnimatedTitle text="Développeur web junior" />
         </h1>
-
-        <p class="subtitle">Catoul Cedric</p>
     </header>
 
     <Intro />
 
     <Parcours />
+
+    <Competences />
 
     <Projets />
 </template>

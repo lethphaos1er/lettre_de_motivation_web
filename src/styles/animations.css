@@ -100,27 +100,24 @@
    Bordures animées des cards
    ======================================== */
 
-@property --card-border-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0deg;
-}
-
-.project-card {
+.project-card[data-border-ready="true"] .project-card-border-flow {
     animation:
-        card-border-rotation
-        var(--card-border-rotation-duration)
+        card-border-flow
+        var(--card-border-animation-duration)
         linear
         infinite;
 }
 
-@keyframes card-border-rotation {
+@keyframes card-border-flow {
     from {
-        --card-border-angle: 0deg;
+        stroke-dashoffset: var(--card-border-phase);
     }
 
     to {
-        --card-border-angle: 360deg;
+        stroke-dashoffset: calc(
+            var(--card-border-phase)
+            - var(--card-border-perimeter)
+        );
     }
 }
 

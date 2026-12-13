@@ -50,6 +50,46 @@ section h2 {
 }
 
 /* ========================================
+   Hiérarchie du parcours et des compétences
+   ======================================== */
+
+#parcours > h3,
+#parcours > p,
+#competences > h3,
+#competences > ul {
+    margin-inline-start: var(--spacing-md);
+}
+
+#parcours > h3,
+#competences > h3 {
+    margin-top: var(--spacing-lg);
+    margin-bottom: var(--spacing-sm);
+
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
+#competences > ul {
+    margin-top: var(--spacing-sm);
+
+    padding-inline-start: var(--spacing-md);
+}
+
+/* ========================================
+   Alternance chromatique des sous-titres
+   ======================================== */
+
+#parcours > h3:nth-of-type(odd)::first-letter,
+#competences > h3:nth-of-type(odd)::first-letter {
+    color: var(--color-effect-magenta);
+}
+
+#parcours > h3:nth-of-type(even)::first-letter,
+#competences > h3:nth-of-type(even)::first-letter {
+    color: var(--color-effect-cyan);
+}
+
+/* ========================================
    Titres animés
    ======================================== */
 

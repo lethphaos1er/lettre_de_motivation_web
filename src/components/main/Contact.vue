@@ -69,12 +69,12 @@ async function submitContact() {
 
         if (!res.ok) {
             status.value = 'error'
-            feedback.value = "Échec de l'envoi. Réessaie ou contacte-moi par téléphone."
+            feedback.value = "Échec de l'envoi. Veuillez réessayer ou me contacter directement."
             return
         }
 
         status.value = 'success'
-        feedback.value = 'Envoi réussi. Merci, je reviens vers vous rapidement.'
+        feedback.value = 'Votre message a bien été envoyé. Merci pour votre prise de contact.'
 
         name.value = ''
         email.value = ''
@@ -82,7 +82,7 @@ async function submitContact() {
         hp.value = ''
     } catch {
         status.value = 'error'
-        feedback.value = "Échec de l'envoi. Vérifie ta connexion et réessaie."
+        feedback.value = "Échec de l'envoi. Veuillez vérifier votre connexion et réessayer."
     }
 }
 </script>
@@ -93,6 +93,13 @@ async function submitContact() {
             <AnimatedTitle text="Contact" />
         </h1>
 
+        <p>
+            Vous souhaitez échanger au sujet d'une opportunité
+            professionnelle, d'un projet ou de mon parcours ?
+            N'hésitez pas à me contacter à l'aide du formulaire
+            ci-dessous. Je vous répondrai dans les meilleurs délais.
+        </p>
+
         <form
             class="contact-form"
             novalidate
@@ -101,7 +108,7 @@ async function submitContact() {
             <!-- Honeypot -->
 
             <div class="hp" aria-hidden="true">
-                <label for="company">Company</label>
+                <label for="company">Entreprise</label>
 
                 <input
                     id="company"
@@ -129,7 +136,7 @@ async function submitContact() {
             <!-- Email -->
 
             <div class="form-group">
-                <label for="email">Email</label>
+                <label for="email">Adresse e-mail</label>
 
                 <input
                     id="email"
@@ -166,7 +173,7 @@ async function submitContact() {
                     </span>
 
                     <span v-else>
-                        Envoi...
+                        Envoi en cours...
                     </span>
                 </button>
 

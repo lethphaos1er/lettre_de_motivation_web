@@ -3,8 +3,6 @@ import AnimatedTitle from '@/components/AnimatedTitle.vue'
 </script>
 
 <template>
-    <!-- Lettre de motivation -->
-
     <section
         class="letter-section"
         id="lettre"
@@ -16,7 +14,7 @@ import AnimatedTitle from '@/components/AnimatedTitle.vue'
 
         <div class="letter-contact">
             <span class="letter-pill">
-                📍 <strong>Vottem</strong>
+                📍 <strong>Vottem — Liège</strong>
             </span>
 
             <a
@@ -41,83 +39,77 @@ import AnimatedTitle from '@/components/AnimatedTitle.vue'
             >
                 🌐 <strong>Portfolio</strong>
             </a>
-
-            <span class="letter-pill">
-                QR Code→
-            </span>
         </div>
 
         <div class="letter-card">
             <p>
-                Dans le cadre de ma formation en développement web
-                à l’EAFC de Fléron, je suis actuellement à la recherche
-                d’un stage d’une durée minimale de 200 heures.
+                Madame, Monsieur,
             </p>
 
             <p>
-                Je suis disponible du lundi au vendredi, à l’exception
-                du mardi (jour de cours), et peux débuter rapidement.
-                Le stage peut être effectué en présentiel ou à distance,
-                selon vos besoins.
+                Après plusieurs années d'expérience dans le commerce,
+                notamment à des postes de responsabilité et
+                d'encadrement, j'ai choisi de me reconvertir dans
+                le développement web. Je recherche aujourd'hui une
+                opportunité professionnelle en tant que développeur
+                web junior, afin de mettre mes compétences en pratique
+                et de poursuivre mon évolution technique.
             </p>
 
             <p>
-                Travailler directement avec une personne expérimentée
-                représente pour moi une réelle opportunité d’apprentissage
-                concret et efficace. Je possède de bonnes bases en HTML,
-                CSS et JavaScript, ainsi qu’une familiarité avec Git,
-                la création d’interfaces simples et la résolution de
-                problèmes techniques. Autonome et à l’écoute, je sais
-                m’adapter à votre rythme de travail.
+                Ma formation à l'EAFC Fléron et mon expérience
+                en entreprise chez GDI m'ont permis de développer
+                des compétences en frontend et en backend,
+                principalement autour de PHP, Laravel, Vue.js
+                et des bases de données relationnelles.
+                J'ai notamment participé au développement d'une
+                application de commandes multi-magasins intégrant
+                des API externes et répondant à différentes
+                contraintes métier.
             </p>
 
             <p>
-                Je serais ravi d’échanger avec vous afin de discuter
-                de vos projets et de la manière dont je pourrais vous
-                apporter un soutien utile au quotidien.
+                La réalisation de PersonaeHub, mon projet de fin
+                d'études, m'a également permis d'aborder l'ensemble
+                du cycle de développement d'une application web :
+                conception, modélisation des données, développement
+                des fonctionnalités, sécurité, tests et maintenance.
+                Je continue à faire évoluer cette application
+                afin d'approfondir mes connaissances et d'améliorer
+                mes pratiques de développement.
             </p>
-        </div>
-    </section>
 
-    <!-- Compétences techniques -->
+            <p>
+                Mon expérience professionnelle antérieure constitue
+                un atout complémentaire. Les responsabilités que
+                j'ai exercées dans le commerce m'ont appris à
+                travailler en équipe, à gérer les priorités,
+                à résoudre des problèmes et à m'adapter aux
+                contraintes opérationnelles.
+            </p>
 
-    <section
-        class="letter-section"
-        id="competences"
-        aria-labelledby="competences-title"
-    >
-        <h2 id="competences-title">
-            <AnimatedTitle text="Compétences techniques :" />
-        </h2>
+            <p>
+                Conscient que le développement informatique exige
+                un apprentissage continu, je souhaite intégrer
+                une équipe au sein de laquelle je pourrai
+                progresser, partager mes connaissances et contribuer
+                concrètement à la réalisation de projets.
+            </p>
 
-        <div class="letter-card">
-            <h3>Frontend</h3>
+            <p>
+                Je serais heureux de pouvoir vous rencontrer afin
+                d'échanger sur mon parcours, mes compétences
+                et ma motivation.
+            </p>
 
-            <ul>
-                <li>-HTML5 : bonne connaissance</li>
-                <li>-CSS3 : bonne connaissance</li>
-                <li>-Tailwind : connaissance générale</li>
-                <li>-JS : connaissance basic</li>
-                <li>-Python : appris en autodidacte</li>
-                <li>-JAVA : connaissance très basique</li>
-            </ul>
+            <p>
+                Je vous prie d'agréer, Madame, Monsieur,
+                l'expression de mes salutations distinguées.
+            </p>
 
-            <h3>Backend :</h3>
-
-            <ul>
-                <li>-MVC : utilisation du modèle MVC</li>
-                <li>-POO : connaissance basique en cours d’apprentissage</li>
-                <li>-Laravel : connaissance basique en Laravel12 en cours d’apprentissage</li>
-                <li>-MYSQL : utilisation régulière</li>
-            </ul>
-
-            <h3>Outils</h3>
-
-            <ul>
-                <li>-Git : utilisation de Git dans le cadre de l’hébergement des projets</li>
-                <li>-VS Code : utilisation principale</li>
-                <li>-Dbeaver : utiliser qu’une seule fois pour le moment</li>
-            </ul>
+            <p>
+                <strong>Cédric Catoul</strong>
+            </p>
         </div>
     </section>
 </template>

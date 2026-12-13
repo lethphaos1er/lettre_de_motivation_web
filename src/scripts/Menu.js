@@ -1,5 +1,6 @@
 export const menu = [
-  { name: 'Intro', anchor: 'intro' },
-  { name: 'Parcours', anchor: 'parcours' },
-  { name: 'Projets', anchor: 'projets' }
+    { name: 'Présentation', anchor: 'intro' },
+    { name: 'Parcours', anchor: 'parcours' },
+    { name: 'Compétences', anchor: 'competences' },
+    { name: 'Projets', anchor: 'projets' }
 ]
