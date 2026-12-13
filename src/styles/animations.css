@@ -1,0 +1,164 @@
+/* ========================================
+   Pictogrammes LED RGB du header
+   ======================================== */
+
+@keyframes pixel-bounce {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-4px);
+    }
+}
+
+/* ========================================
+   Transition du menu mobile
+   ======================================== */
+
+.nav-slide-enter-active,
+.nav-slide-leave-active {
+    transition:
+        opacity var(--duration-fast) ease,
+        transform var(--duration-fast) ease;
+}
+
+.nav-slide-enter-from,
+.nav-slide-leave-to {
+    opacity: 0;
+    transform: translateY(-8px);
+}
+
+/* ========================================
+   Stickman - Marche de profil
+   ======================================== */
+
+.stickman-arm,
+.stickman-leg {
+    transform-box: view-box;
+
+    animation:
+        stickman-walk
+        var(--stickman-step-duration)
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.stickman-arm {
+    transform-origin: 0px 55px;
+}
+
+.stickman-leg {
+    transform-origin: 0px 96px;
+}
+
+.stickman-reverse {
+    animation-direction: alternate-reverse;
+}
+
+@keyframes stickman-walk {
+    from {
+        transform: rotate(
+            calc(-1 * var(--stickman-rotation-angle))
+        );
+    }
+
+    to {
+        transform: rotate(
+            var(--stickman-rotation-angle)
+        );
+    }
+}
+
+/* ========================================
+   Contours typographiques
+   ======================================== */
+
+.animated-title__flow {
+    animation-name: letter-outline-flow;
+    animation-duration: var(--letter-rotation-duration);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+@keyframes letter-outline-flow {
+    from {
+        stroke-dashoffset: calc(
+            var(--layer-phase) * 1px
+        );
+    }
+
+    to {
+        stroke-dashoffset: calc(
+            (var(--layer-phase) - 100) * 1px
+        );
+    }
+}
+
+/* ========================================
+   Bordures animées des cards
+   ======================================== */
+
+.project-card[data-border-ready="true"] .project-card-border-flow {
+    animation:
+        card-border-flow
+        var(--card-border-animation-duration)
+        linear
+        infinite;
+}
+
+@keyframes card-border-flow {
+    from {
+        stroke-dashoffset: var(--card-border-phase);
+    }
+
+    to {
+        stroke-dashoffset: calc(
+            var(--card-border-phase)
+            - var(--card-border-perimeter)
+        );
+    }
+}
+
+/* ========================================
+   Réduction des mouvements - Choix système
+   ======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    html:not([data-motion="on"]) {
+        scroll-behavior: auto;
+    }
+
+    html:not([data-motion="on"]) *,
+    html:not([data-motion="on"]) *::before,
+    html:not([data-motion="on"]) *::after {
+        animation-play-state: paused;
+        transition: none;
+    }
+
+    html:not([data-motion="on"]) .theme-lamp .lamp-indicator {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   Réduction des mouvements - Choix manuel
+   ======================================== */
+
+:root[data-motion="off"] {
+    scroll-behavior: auto;
+}
+
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+    animation-play-state: paused;
+    transition: none;
+}
+
+:root[data-motion="off"] .theme-lamp .lamp-indicator {
+    animation: none;
+    opacity: 1;
+}

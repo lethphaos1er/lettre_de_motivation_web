@@ -1,23 +1,23 @@
 <script setup>
-import Intro from "@/components/main/Intro.vue";
-import Parcours from "@/components/main/Parcours.vue";
-import Projets from "@/components/main/Projets.vue";
-
+import Intro from '@/components/main/Intro.vue'
+import Parcours from '@/components/main/Parcours.vue'
+import Competences from '@/components/main/Competences.vue'
+import Projets from '@/components/main/Projets.vue'
+import AnimatedTitle from '@/components/AnimatedTitle.vue'
 </script>
+
 <template>
-    <div class="page">
-        <header class="page-header">
-            <div class="title-icon" aria-hidden="true"></div>
-            <h1>Site de présentation</h1>
-            <p class="subtitle">Catoul Cedric</p>
-        </header>
+    <header class="page-header">
+        <h1>
+            <AnimatedTitle text="Développeur web junior" />
+        </h1>
+    </header>
 
-        <main>
-            <Intro />
+    <Intro />
 
-            <Parcours />
+    <Parcours />
 
-            <Projets />
-        </main>
-    </div>
+    <Competences />
+
+    <Projets />
 </template>

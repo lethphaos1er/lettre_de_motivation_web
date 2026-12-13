@@ -1,17 +1,32 @@
-<script setup>
-const datetime = new Date().toLocaleString("fr-FR");
-</script>
 <template>
-    <section id="intro" aria-labelledby="intro">
-        <p><strong>Vottem</strong>,{{ datetime }}</p>
-        <hr class="separator">
+    <section id="intro" aria-label="Présentation professionnelle">
         <p>
-            Etudiant En web-dev en reconversion professionnel, je cherche un stage en entreprise de minimum 240 heures
-            pour plusieur raison, validée dans un premier temps mon diplome et avoir une première vrai expérience du
-            métier.
-            Mon but est de devenir un developeur pleinement opérationelle aussi bien sur le plan technique que social
-            avec les collègues et
-            devnenir un élément à part entière de l'équipe.
+            <strong>PHP · Laravel · Vue.js</strong>
+        </p>
+
+        <p>
+            Après plusieurs années dans le commerce, notamment à des
+            postes de responsabilité et d'encadrement, j'ai choisi
+            de me reconvertir dans le développement web.
+        </p>
+
+        <p>
+            Ma formation à l'EAFC Fléron, mon expérience en entreprise
+            chez GDI et la réalisation de PersonaeHub, une application
+            web de gestion de jeux de rôle, m'ont permis de développer
+            mes compétences aussi bien en frontend qu'en backend.
+        </p>
+
+        <p>
+            Mon parcours professionnel m'a également apporté autonomie,
+            rigueur, capacité d'adaptation et sens des responsabilités.
+        </p>
+
+        <p>
+            Je recherche aujourd'hui une opportunité professionnelle
+            me permettant de mettre mes compétences en pratique,
+            de poursuivre mon évolution technique et de contribuer
+            activement aux projets d'une équipe.
         </p>
     </section>
 </template>
