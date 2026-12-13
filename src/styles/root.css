@@ -1,4 +1,6 @@
 :root {
+    color-scheme: dark;
+
     /* ========================================
        Typographie
        ======================================== */
@@ -33,24 +35,42 @@
     --border-radius-lg: 12px;
 
     /* ========================================
-       Couleurs structurelles - Thème sombre
+       Palette source - Sombre
        ======================================== */
 
-    --color-background: #0b1120;
-    --color-surface: #131e30;
-    --color-surface-secondary: #1b293d;
+    --dark-background: #0b1120;
+    --dark-surface: #131e30;
+    --dark-surface-secondary: #1b293d;
 
-    --color-text: #f1ede2;
-    --color-text-secondary: #b5bfce;
-    --color-border: #34445c;
+    --dark-text: #f1ede2;
+    --dark-text-secondary: #b5bfce;
+    --dark-border: #34445c;
+
+    --dark-success: #34d399;
+    --dark-error: #f87171;
+    --dark-warning: #facc15;
+
+    --dark-cyan: #00ffff;
+    --dark-magenta: #ff00c8;
 
     /* ========================================
-       Couleurs fonctionnelles
+       Palette source - Claire
        ======================================== */
 
-    --color-success: #34d399;
-    --color-error: #f87171;
-    --color-warning: #facc15;
+    --light-background: #f4efe4;
+    --light-surface: #fffcf5;
+    --light-surface-secondary: #e9e1d2;
+
+    --light-text: #162135;
+    --light-text-secondary: #4d596b;
+    --light-border: #c8bfae;
+
+    --light-success: #047857;
+    --light-error: #b91c1c;
+    --light-warning: #92400e;
+
+    --light-cyan: #007c88;
+    --light-magenta: #ab007f;
 
     /* ========================================
        Pictogrammes historiques du header
@@ -59,13 +79,6 @@
     --color-pixel-blue: #60a5fa;
     --color-pixel-yellow: #facc15;
     --color-pixel-green: #34d399;
-
-    /* ========================================
-       Couleurs réservées aux effets visuels
-       ======================================== */
-
-    --color-effect-cyan: #00ffff;
-    --color-effect-magenta: #ff00c8;
 
     /* ========================================
        Animation des bordures des cards
@@ -99,31 +112,58 @@
 
     --duration-fast: 150ms;
     --duration-normal: 300ms;
-}
 
-/* ============================================
-   Thème clair
-   ============================================ */
+    /* ========================================
+       Thème actif par défaut - Sombre
+       ======================================== */
 
-:root[data-theme="light"] {
     /* Couleurs structurelles */
 
-    --color-background: #f4efe4;
-    --color-surface: #fffcf5;
-    --color-surface-secondary: #e9e1d2;
+    --color-background: var(--dark-background);
+    --color-surface: var(--dark-surface);
+    --color-surface-secondary: var(--dark-surface-secondary);
 
-    --color-text: #162135;
-    --color-text-secondary: #4d596b;
-    --color-border: #c8bfae;
+    --color-text: var(--dark-text);
+    --color-text-secondary: var(--dark-text-secondary);
+    --color-border: var(--dark-border);
 
     /* Couleurs fonctionnelles */
 
-    --color-success: #047857;
-    --color-error: #b91c1c;
-    --color-warning: #92400e;
+    --color-success: var(--dark-success);
+    --color-error: var(--dark-error);
+    --color-warning: var(--dark-warning);
 
     /* Couleurs réservées aux effets visuels */
 
-    --color-effect-cyan: #007c88;
-    --color-effect-magenta: #ab007f;
+    --color-effect-cyan: var(--dark-cyan);
+    --color-effect-magenta: var(--dark-magenta);
+}
+
+/* ============================================
+   Activation du thème clair
+   ============================================ */
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    /* Couleurs structurelles */
+
+    --color-background: var(--light-background);
+    --color-surface: var(--light-surface);
+    --color-surface-secondary: var(--light-surface-secondary);
+
+    --color-text: var(--light-text);
+    --color-text-secondary: var(--light-text-secondary);
+    --color-border: var(--light-border);
+
+    /* Couleurs fonctionnelles */
+
+    --color-success: var(--light-success);
+    --color-error: var(--light-error);
+    --color-warning: var(--light-warning);
+
+    /* Couleurs réservées aux effets visuels */
+
+    --color-effect-cyan: var(--light-cyan);
+    --color-effect-magenta: var(--light-magenta);
 }
