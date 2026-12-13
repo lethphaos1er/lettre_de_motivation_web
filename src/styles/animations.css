@@ -30,6 +30,48 @@
 }
 
 /* ========================================
+   Stickman - Marche de profil
+   ======================================== */
+
+.stickman-arm,
+.stickman-leg {
+    transform-box: view-box;
+
+    animation:
+        stickman-walk
+        var(--stickman-step-duration)
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.stickman-arm {
+    transform-origin: 0px 55px;
+}
+
+.stickman-leg {
+    transform-origin: 0px 96px;
+}
+
+.stickman-reverse {
+    animation-direction: alternate-reverse;
+}
+
+@keyframes stickman-walk {
+    from {
+        transform: rotate(
+            calc(-1 * var(--stickman-rotation-angle))
+        );
+    }
+
+    to {
+        transform: rotate(
+            var(--stickman-rotation-angle)
+        );
+    }
+}
+
+/* ========================================
    Réduction des mouvements - Choix système
    ======================================== */
 
@@ -43,6 +85,11 @@
     html:not([data-motion="on"]) *::after {
         animation-play-state: paused;
         transition: none;
+    }
+
+    html:not([data-motion="on"]) .theme-lamp .lamp-indicator {
+        animation: none;
+        opacity: 1;
     }
 }
 
@@ -59,4 +106,9 @@
 :root[data-motion="off"] *::after {
     animation-play-state: paused;
     transition: none;
+}
+
+:root[data-motion="off"] .theme-lamp .lamp-indicator {
+    animation: none;
+    opacity: 1;
 }

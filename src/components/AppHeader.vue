@@ -8,7 +8,9 @@ import {
 
 import { useRoute } from 'vue-router'
 import { menu } from '@/scripts/Menu.js'
+
 import ThemeLamp from '@/components/header/ThemeLamp.vue'
+import MotionStickman from '@/components/header/MotionStickman.vue'
 
 const route = useRoute()
 
@@ -115,9 +117,11 @@ onBeforeUnmount(() => {
                     </span>
                 </router-link>
 
-                <!-- Emplacement du futur stickman -->
+                <!-- Contrôle des animations -->
 
-                <div class="header-actions"></div>
+                <div class="header-actions">
+                    <MotionStickman />
+                </div>
             </div>
 
             <!-- Lampe -->

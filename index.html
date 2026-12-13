@@ -2,16 +2,26 @@
 <html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        >
 
         <title>Cédric Catoul — Portfolio</title>
 
         <script>
             (() => {
                 let theme = null;
+                let motion = null;
 
                 try {
-                    theme = localStorage.getItem('portfolio-theme');
+                    theme = localStorage.getItem(
+                        'portfolio-theme'
+                    );
+
+                    motion = localStorage.getItem(
+                        'portfolio-motion'
+                    );
                 } catch {
                     // Le stockage local peut être indisponible.
                 }
@@ -23,6 +33,10 @@
                 }
 
                 document.documentElement.dataset.theme = theme;
+
+                if (motion === 'on' || motion === 'off') {
+                    document.documentElement.dataset.motion = motion;
+                }
             })();
         </script>
     </head>

@@ -98,6 +98,9 @@
 
     /* Stickman */
 
+    --stickman-color: var(--dark-text);
+    --stickman-rear-color: #8290a4;
+
     --stickman-stroke-width: 3.5;
     --stickman-step-duration: 650ms;
     --stickman-rotation-angle: 30deg;
