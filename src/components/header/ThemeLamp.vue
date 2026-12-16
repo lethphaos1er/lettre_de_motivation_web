@@ -1,18 +1,67 @@
 <script setup>
-import { computed } from 'vue'
-import { currentTheme, toggleTheme } from '@/scripts/Theme.js'
+import {
+    computed,
+    ref,
+    onMounted,
+    onBeforeUnmount
+} from 'vue'
 
-const isLit = computed(() => currentTheme.value === 'light')
+import {
+    currentTheme,
+    toggleTheme
+} from '@/scripts/Theme.js'
+
+const isLit = computed(
+    () => currentTheme.value === 'light'
+)
+
+const actionLabel = computed(
+    () => isLit.value
+        ? 'Activer le thème sombre'
+        : 'Activer le thème clair'
+)
+
+const mobileLabel = computed(
+    () => isLit.value
+        ? 'Thème sombre'
+        : 'Thème clair'
+)
+
+const tooltipDismissed = ref(false)
+
+function resetTooltip() {
+    tooltipDismissed.value = false
+}
+
+function dismissTooltip(event) {
+    if (event.key === 'Escape') {
+        tooltipDismissed.value = true
+    }
+}
+
+onMounted(() => {
+    document.addEventListener('keydown', dismissTooltip)
+})
+
+onBeforeUnmount(() => {
+    document.removeEventListener('keydown', dismissTooltip)
+})
 </script>
 
 <template>
     <button
         type="button"
-        class="theme-lamp"
-        :class="{ 'is-lit': isLit }"
+        class="theme-lamp header-control"
+        :class="{
+            'is-lit': isLit,
+            'tooltip-dismissed': tooltipDismissed
+        }"
         :aria-pressed="isLit"
         aria-label="Éclairage du portfolio"
+        aria-describedby="lamp-description"
         @click="toggleTheme"
+        @pointerenter="resetTooltip"
+        @focus="resetTooltip"
     >
         <!-- Bras articulé -->
 
@@ -49,6 +98,15 @@ const isLit = computed(() => currentTheme.value === 'light')
             />
         </svg>
 
+        <!-- Description mobile -->
+
+        <span
+            class="header-control-label lamp-label"
+            aria-hidden="true"
+        >
+            {{ mobileLabel }}
+        </span>
+
         <!-- Cordelette et poire -->
 
         <svg
@@ -82,6 +140,24 @@ const isLit = computed(() => currentTheme.value === 'light')
                 />
             </g>
         </svg>
+
+        <!-- Description accessible -->
+
+        <span
+            id="lamp-description"
+            class="sr-only"
+        >
+            {{ actionLabel }}
+        </span>
+
+        <!-- Infobulle desktop -->
+
+        <span
+            class="header-tooltip lamp-tooltip"
+            aria-hidden="true"
+        >
+            {{ actionLabel }}
+        </span>
     </button>
 </template>
 
