@@ -1,5 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import {
+    computed,
+    ref,
+    onMounted,
+    onBeforeUnmount
+} from 'vue'
+
 import {
     currentMotion,
     toggleMotion
@@ -8,15 +14,53 @@ import {
 const isMoving = computed(
     () => currentMotion.value === 'on'
 )
+
+const actionLabel = computed(
+    () => isMoving.value
+        ? 'Mettre les animations en pause'
+        : 'Reprendre les animations'
+)
+
+const mobileLabel = computed(
+    () => isMoving.value
+        ? 'Pause'
+        : 'Reprendre'
+)
+
+const tooltipDismissed = ref(false)
+
+function resetTooltip() {
+    tooltipDismissed.value = false
+}
+
+function dismissTooltip(event) {
+    if (event.key === 'Escape') {
+        tooltipDismissed.value = true
+    }
+}
+
+onMounted(() => {
+    document.addEventListener('keydown', dismissTooltip)
+})
+
+onBeforeUnmount(() => {
+    document.removeEventListener('keydown', dismissTooltip)
+})
 </script>
 
 <template>
     <button
         type="button"
-        class="motion-stickman"
+        class="motion-stickman header-control"
+        :class="{
+            'tooltip-dismissed': tooltipDismissed
+        }"
         :aria-pressed="isMoving"
         aria-label="Animations du portfolio"
+        aria-describedby="stickman-description"
         @click="toggleMotion"
+        @pointerenter="resetTooltip"
+        @focus="resetTooltip"
     >
         <!-- Marche de profil -->
 
@@ -120,6 +164,33 @@ const isMoving = computed(
                    M80 96 L105 140 H117"
             />
         </svg>
+
+        <!-- Description mobile -->
+
+        <span
+            class="header-control-label stickman-label"
+            aria-hidden="true"
+        >
+            {{ mobileLabel }}
+        </span>
+
+        <!-- Description accessible -->
+
+        <span
+            id="stickman-description"
+            class="sr-only"
+        >
+            {{ actionLabel }}
+        </span>
+
+        <!-- Infobulle desktop -->
+
+        <span
+            class="header-tooltip stickman-tooltip"
+            aria-hidden="true"
+        >
+            {{ actionLabel }}
+        </span>
     </button>
 </template>
 
